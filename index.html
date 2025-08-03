@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon" sizes="any">
+    <title>Nguyễn Việt Anh | Trang Cá Nhân</title>
+    <!-- ======================================== -->
+    <!-- PHẦN CSS: Thiết kế giao diện, trình bày đẹp mắt -->
+    <!-- ======================================== -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #ece9e6, #ffffff);
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2C3E50, #34495E, #1A252F);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(52, 152, 219, 0.1), rgba(155, 89, 182, 0.1));
+            z-index: 1;
+        }
+
+        header h1, header p, header button {
+            position: relative;
+            z-index: 2;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            margin-top: 15px;
+            background: linear-gradient(45deg, #F39C12, #E67E22, #D35400);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: gentleGlow 3s ease-in-out infinite alternate;
+            position: relative;
+            display: inline-block;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Button shuffle ở giữa và bên dưới slogan */
+        .slogan-shuffle {
+            display: block;
+            margin: 20px auto 0;
+            padding: 12px 24px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 3s infinite;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            font-weight: 500;
+            text-transform: none;
+            letter-spacing: 1px;
+        }
+
+        .slogan-shuffle:hover {
+            transform: translateY(-2px) scale(1.05);
+            background: rgba(243, 156, 18, 0.2);
+            border-color: rgba(243, 156, 18, 0.6);
+            color: #F39C12 !important;
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.3);
+            text-shadow: 0 0 10px rgba(243, 156, 18, 0.8);
+        }
+
+        .slogan-shuffle:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                opacity: 0.8;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            }
+            50% { 
+                opacity: 1;
+                box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        @keyframes gentleGlow {
+            from {
+                filter: drop-shadow(0 0 3px rgba(243, 156, 18, 0.4));
+            }
+            to {
+                filter: drop-shadow(0 0 8px rgba(243, 156, 18, 0.6));
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .avatar-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #4CAF50;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: #2C3E50;
+            border-left: 5px solid #34495E;
+            padding-left: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        p,
+        li {
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        ul {
+            list-style: circle inside;
+        }
+
+        a {
+            color: #00796B;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: #f2f2f2;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .avatar {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        /* Ẩn nút đổi slogan cũ */
+        #changeSloganBtn {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ======================================== -->
+    <!-- PHẦN HEADER: Tiêu đề website -->
+    <!-- ======================================== -->
+    <header>
+        <h1>Nguyễn Việt Anh</h1>
+        <p>Sinh viên ngành Công nghệ Thông tin</p>
+        <!-- Button đổi slogan -->
+        <button class="slogan-shuffle" title="Click để đổi slogan">🔄 Đổi slogan</button>
+    </header>
+    <!-- ======================================== -->
+    <!-- PHẦN NỘI DUNG CHÍNH -->
+    <!-- ======================================== -->
+    <div class="container">
+        <!-- ẢNH ĐẠI DIỆN -->
+        <div class="avatar-container">
+            <img src="images/514061885_1916627529123064_46443966102358181_n.jpg"
+                alt="Ảnh đại diện" class="avatar" />
+        </div>
+        <!-- GIỚI THIỆU BẢN THÂN -->
+        <section>
+            <h2>👋 Giới thiệu</h2>
+            <p>Xin chào! Mình là Nguyễn Việt Anh, một sinh viên năm nhất đầy nhiệt huyết tại Đại học Đại Nam, chuyên ngành Công nghệ Thông tin. 
+            Là một "tân binh" trong thế giới IT, mình đang bắt đầu hành trình khám phá những điều kỳ diệu của công nghệ. 
+            Từ những dòng code đầu tiên đến việc hiểu được cách hoạt động của máy tính, mỗi ngày đều là một cuộc phiêu lưu mới đối với mình.</p>
+            
+            <p>Dù còn đang trong giai đoạn học tập cơ bản, mình đã cảm nhận được sức mạnh của lập trình và mong muốn tạo ra những sản phẩm 
+            công nghệ có ích cho cộng đồng. Mình tin rằng với sự kiên trì, học hỏi không ngừng và tinh thần đam mê, 
+            4 năm đại học sẽ biến mình từ một người mới bắt đầu thành một developer chuyên nghiệp.</p>
+        </section>
+        <!-- KỸ NĂNG -->
+        <section>
+            <h2> 🚀 Kỹ năng</h2>
+            <ul>
+                <li>Ngôn ngữ: HTML, CSS, JavaScript, C#, C/C++</li>
+                <li>Framework: ReactJS, Node.js, VueJs, Blazor</li>
+                <li>Công cụ: Jira, Bitbucket, Confluence, Git, VS Code, Visual Studio</li>
+                <li>Kỹ năng mềm: Làm việc nhóm, thuyết trình, quản lý thời gian, quản lý task</li>
+            </ul>
+        </section>
+        <!-- SỞ THÍCH -->
+        <section>
+            <h2>🎮 Sở thích</h2>
+            <ul>
+                <li><strong>Gaming & Esports:</strong> Đam mê các game chiến thuật và FPS, thường xuyên theo dõi các giải đấu Esports</li>
+                <li><strong>Đọc sách công nghệ:</strong> Yêu thích tìm hiểu về AI, Machine Learning và các xu hướng công nghệ mới</li>
+                <li><strong>Xem phim khoa học viễn tưởng:</strong> Những bộ phim như "The Matrix", "Ex Machina" truyền cảm hứng lập trình</li>
+                <li><strong>Học online:</strong> Tham gia các khóa học trên Coursera, YouTube và các platform học tập khác</li>
+                <li><strong>Chụp ảnh & chỉnh sửa:</strong> Thích khám phá Photoshop và các công cụ design để tạo ra những tác phẩm sáng tạo</li>
+            </ul>
+        </section>
+        <!-- DỰ ÁN CÁ NHÂN -->
+        <section>
+            <h2>💻 Dự án cá nhân</h2>
+            <ul>
+                <li><strong>Website cá nhân đầu tiên:</strong> Trang web HTML/CSS này chính là dự án đầu tay của mình (đang cập nhật...)</li>
+                <li><strong>Calculator đơn giản:</strong> Máy tính cơ bản bằng JavaScript - dự án đầu tiên để hiểu về DOM manipulation</li>
+                <li><strong>Game Tic-Tac-Toe:</strong> Trò chơi cờ caro mini bằng HTML/CSS/JS (đang trong quá trình hoàn thiện)</li>
+                <li><strong>To-Do List App:</strong> Ứng dụng quản lý công việc đơn giản để thực hành JavaScript và Local Storage</li>
+                <li><strong>Kế hoạch tương lai:</strong> Mong muốn tạo ra một ứng dụng web quản lý thời khóa biểu cho sinh viên</li>
+            </ul>
+        </section>
+        <!-- CÂU NÓI YÊU THÍCH -->
+        <section>
+            <h2>💭 Câu nói yêu thích</h2>
+            <blockquote style="position: relative; margin: 25px 0; padding: 25px 30px 25px 50px; background: linear-gradient(135deg, #e8f5e8, #f0f8f0); border-radius: 15px; box-shadow: 0 8px 20px rgba(76, 175, 80, 0.15); border: none; overflow: hidden;">
+                <div style="position: absolute; left: 15px; top: 15px; font-size: 2rem; color: #4CAF50; opacity: 0.3;">"</div>
+                <p style="margin-bottom: 15px; font-size: 1.1rem; color: #2E7D32; font-weight: 500; line-height: 1.7;">
+                    <strong>"Đừng chỉ là người tiêu dùng công nghệ, hãy trở thành người sáng tạo công nghệ."</strong>
+                </p>
+                <footer style="font-size: 0.95rem; color: #66BB6A; font-weight: 600; text-align: right;">— Hoàng Nam Tiến</footer>
+                <div style="position: absolute; right: 15px; bottom: 10px; font-size: 2rem; color: #4CAF50; opacity: 0.3; transform: rotate(180deg);">"</div>
+            </blockquote>
+            <blockquote style="position: relative; margin: 25px 0; padding: 25px 30px 25px 50px; background: linear-gradient(135deg, #e3f2fd, #f1f8fd); border-radius: 15px; box-shadow: 0 8px 20px rgba(33, 150, 243, 0.15); border: none; overflow: hidden;">
+                <div style="position: absolute; left: 15px; top: 15px; font-size: 2rem; color: #2196F3; opacity: 0.3;">"</div>
+                <p style="margin-bottom: 15px; font-size: 1.1rem; color: #1565C0; font-weight: 500; line-height: 1.7;">
+                    <strong>"Thành công không đến từ việc biết nhiều, mà đến từ việc áp dụng những gì mình biết một cách sáng tạo."</strong>
+                </p>
+                <footer style="font-size: 0.95rem; color: #42A5F5; font-weight: 600; text-align: right;">— Nguyễn Hà Đông (Tác giả Flappy Bird)</footer>
+                <div style="position: absolute; right: 15px; bottom: 10px; font-size: 2rem; color: #2196F3; opacity: 0.3; transform: rotate(180deg);">"</div>
+            </blockquote>
+        </section>
+        <!-- LIÊN HỆ -->
+        <section>
+            <h2> 📬 Liên hệ</h2>
+            <p>Email: <a href="mailto:anhnv110395@ondnu.edu.vn">anhnv110395@ondnu.edu.vn</a></p>
+            <p>Facebook: <a href="https://www.facebook.com/vietanh.tic/" target="_blank">https://www.facebook.com/vietanh.tic/</a></p>
+            <p>LinkedIn: <a href="https://www.linkedin.com/in/nguyễn-việt-anh-a06714153/" target="_blank">https://www.linkedin.com/in/nguyễn-việt-anh-a06714153/</a></p>
+        </section>
+    </div>
+    <!-- ======================================== -->
+    <!-- PHẦN FOOTER: Chân trang -->
+    <!-- ======================================== -->
+    <footer>
+        &copy; 2025 Nguyễn Việt Anh | Được tạo với ❤️ và đam mê công nghệ | Hành trình phát triển không ngừng nghỉ
+    </footer>
+    <!-- ======================================== -->
+    <!-- PHẦN JAVASCRIPT: Thêm tương tác cơ bản -->
+    <!-- ======================================== -->
+    <script>
+        // 1. Đổi slogan khi click vào button shuffle
+        const slogan = document.querySelector('header p');
+        const shuffleButton = document.querySelector('.slogan-shuffle');
+        const slogans = [
+            'Sinh viên ngành Công nghệ Thông tin',
+            'Người yêu thích phát triển website & AI',
+            'Luôn học hỏi và thử thách bản thân mỗi ngày',
+            'Tương lai Developer đầy tiềm năng',
+            'Khám phá thế giới số với đam mê'
+        ];
+        let sloganIndex = 0;
+        
+        // Hàm đổi slogan với hiệu ứng
+        function changeSloganWithEffect() {
+            sloganIndex = (sloganIndex + 1) % slogans.length;
+            
+            // Hiệu ứng fade out mượt mà
+            slogan.style.opacity = '0';
+            slogan.style.transform = 'translateY(-10px) scale(0.95)';
+            
+            setTimeout(() => {
+                slogan.innerHTML = slogans[sloganIndex];
+                // Hiệu ứng fade in mượt mà
+                slogan.style.opacity = '1';
+                slogan.style.transform = 'translateY(0) scale(1)';
+            }, 250);
+        }
+        
+        // Sự kiện click cho button shuffle
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('slogan-shuffle')) {
+                changeSloganWithEffect();
+            }
+        });
+        
+        // Tự động đổi slogan sau mỗi 5 giây
+        setInterval(changeSloganWithEffect, 5000);
+        
+        // 2. Tự động đổi ảnh đại diện sau mỗi 5 giây
+        const avatarImg = document.querySelector('.avatar');
+        const avatarImages = [
+            'images/275287570_1148591199260038_2339007202238100546_n.jpg',
+            'images/480583693_1818430968942721_3062396372656322979_n.jpg',
+            'images/514061885_1916627529123064_46443966102358181_n.jpg',
+        ];
+        let avatarIndex = 0;
+        
+        // Hàm đổi ảnh đại diện với hiệu ứng fade
+        function changeAvatarWithEffect() {
+            avatarIndex = (avatarIndex + 1) % avatarImages.length;
+            
+            // Hiệu ứng fade out mượt mà
+            avatarImg.style.opacity = '0';
+            avatarImg.style.transform = 'scale(0.85) rotate(5deg)';
+            
+            setTimeout(() => {
+                avatarImg.src = avatarImages[avatarIndex];
+                // Hiệu ứng fade in mượt mà
+                avatarImg.style.opacity = '1';
+                avatarImg.style.transform = 'scale(1) rotate(0deg)';
+            }, 400);
+        }
+        
+        // Tự động đổi ảnh đại diện sau mỗi 5 giây
+        setInterval(changeAvatarWithEffect, 5000);
+        
+        // 3. Đổi màu viền avatar khi hover vào ảnh 
+        const avatar = document.querySelector('.avatar');
+        avatar.addEventListener('mouseenter', () => {
+            avatar.style.borderColor = '#FF5722'; // Đổi màu viền sang cam 
+        });
+        avatar.addEventListener('mouseleave', () => {
+            avatar.style.borderColor = '#4CAF50'; // Trả lại màu xanh lá cũ 
+        }); 
+    </script>
+</body>
+
+</html>
